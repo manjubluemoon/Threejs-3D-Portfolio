@@ -48,10 +48,36 @@ function DestinationGrid() {
   return <section className="section destination-section" id="focus"><div className="section-heading">
     <div><Eyebrow>One practice · five perspectives</Eyebrow><h2>Explore the<br/><em>disciplines.</em></h2></div>
     <p>Focused perspectives for the systems that shape how people work, connect and discover.</p>
-  </div><div className="destination-grid">{destinations.map((item, index) => <Link to={`/${item.slug}`} className="destination-card" key={item.slug}>
-    <div className="card-top"><span>0{index + 2}</span><span className="card-arrow" aria-hidden="true">↗</span></div><div className="card-icon" aria-hidden="true">{item.symbol}</div>
+  </div><div className="destination-grid">{destinations.map((item, index) => <Link to={`/${item.slug}`} className={`destination-card destination-${item.slug}`} key={item.slug}>
+    <div className="card-visual" role="img" aria-label={`${item.nav} abstract portfolio illustration`}/><div className="card-top"><span>0{index + 2}</span><span className="card-arrow" aria-hidden="true">↗</span></div><div className="card-icon" aria-hidden="true">{item.symbol}</div>
     <div className="card-bottom"><h3>{item.title}</h3><p>{item.short}</p><span className="card-link">View perspective <b aria-hidden="true">→</b></span></div>
   </Link>)}</div></section>;
+}
+
+function CareerProfile() {
+  const milestones = [
+    { years: "2003 — 2007", role: "Infrastructure & network support", detail: "Infrastructure, network and end-user computing support; early Active Directory and messaging responsibilities." },
+    { years: "2007 — 2010", role: "Messaging & collaboration specialist", detail: "Exchange, Skype for Business, high availability, disaster recovery and multi-site operations." },
+    { years: "2010 — 2011", role: "Cloud / messaging consultant", detail: "Office 365 and Azure migrations, including hybrid messaging architecture." },
+    { years: "2011 — present", role: "Senior Manager, Azure & Microsoft 365", detail: "Cloud architecture, collaboration platforms, identity, security, governance and technical leadership." },
+  ];
+  return <>
+    <section className="career-section section" aria-labelledby="career-title">
+      <div className="career-intro"><Eyebrow>Career snapshot</Eyebrow><h2 id="career-title">Experience built<br/>across <em>the stack.</em></h2><p>Selected career details from the resumes prepared over the past year, gathered into one place.</p>
+        <div className="career-stats"><div><strong>20+</strong><span>years in enterprise IT</span></div><div><strong>15+</strong><span>years with Microsoft cloud</span></div><div><strong>~15K</strong><span>users in environment supported</span></div></div>
+        <p className="career-note">Scale and tenure are drawn from your resume. The examples elsewhere on this site remain illustrative unless explicitly identified as experience.</p>
+      </div>
+      <div className="career-timeline">{milestones.map((m) => <article className="career-entry" key={m.years}><span className="career-years">{m.years}</span><div><h3>{m.role}</h3><p>{m.detail}</p></div></article>)}</div>
+    </section>
+    <section className="credentials-band section" aria-label="Education and credentials"><div><Eyebrow>Education & credentials</Eyebrow><p><strong>CCSP</strong> · ISC2 <span> / </span> <strong>MCSE</strong> · Cloud Platform & Infrastructure <span> / </span> <strong>MCSA</strong> <span> / </span> OCI Foundations Associate</p></div><p><strong>PhD, Neuromorphic Computing</strong> · in progress, Shiv Nadar University Chennai <span> / </span> M.Phil. Cloud Computing · Periyar University <span> / </span> MCA · Annamalai University</p></section>
+  </>;
+}
+
+function VisualFeature({ research = false }) {
+  return <section className={research ? "visual-feature visual-feature-research" : "visual-feature"}>
+    <div className="visual-image"><img src="/portfolio-materials.jpg" alt="Abstract artwork connecting a cloud network with layered crystalline material structures" loading="lazy"/><span className="image-caption">CLOUD SYSTEMS <i/> MATERIALS & COMPUTATION</span></div>
+    <div className="visual-copy"><Eyebrow>{research ? "Materials · computation · measurement" : "A connected point of view"}</Eyebrow><h2>{research ? <>From material<br/>to <em>intelligence.</em></> : <>Systems thinking,<br/><em>made visible.</em></>}</h2><p>{research ? "A visual expression of the topics gathered here: ferroelectric materials, neuromorphic computing, AI/ML, MXenes and OSL. Research interests are presented without implying completed results." : "A career across cloud platforms, identity and digital workplace architecture, alongside an active research interest in intelligent materials and computing."}</p>{research && <span className="art-note">Generated conceptual artwork · not an experimental image</span>}</div>
+  </section>;
 }
 
 function Principles() {
@@ -71,7 +97,7 @@ function DestinationPage({ item }) {
     const description = document.querySelector('meta[name="description"]');
     if (description) description.setAttribute("content", item.lead);
   }, [item]);
-  return <><Hero title={item.hero} lead={item.lead} label={item.label} number={item.number} compact/>
+  return <><Hero title={item.hero} lead={item.lead} label={item.label} number={item.number} compact/>{item.slug === "research" && <VisualFeature research/>}
     <section className="section focus-section" id="focus"><div className="section-heading"><div><Eyebrow>Perspective</Eyebrow><h2>{item.sectionTitle}</h2></div><p>{item.sectionLead}</p></div>
       <div className="focus-layout"><div className="focus-list">{item.focus.map((f, i) => <article className="focus-row" key={f.title}><span>0{i + 1}</span><div><h3>{f.title}</h3><p>{f.text}</p></div></article>)}</div><aside className="focus-aside"><span className="aside-symbol">{item.symbol}</span><span className="aside-kicker">AREAS OF INTEREST</span><p>{item.tags.join("  ·  ")}</p><div className="aside-rule"/><span className="aside-foot">{item.aside}</span></aside></div>
     </section>
@@ -86,7 +112,7 @@ function HomePage() {
     const description = document.querySelector('meta[name="description"]');
     if (description) description.setAttribute("content", "Manjunatha Gowda — enterprise cloud, digital workplace, identity and endpoint architecture, with a research portfolio across materials and intelligent computing.");
   }, []);
-  return <><Hero title={flagship.hero} lead={flagship.lead} label={flagship.label} number="01"/><DestinationGrid/><Principles/><section className="cta-band home-cta"><div><Eyebrow>A considered point of view</Eyebrow><h2>Design for change.<br/><em>Build for people.</em></h2></div><a className="button button-light" href="mailto:manjubluemoon@gmail.com">Let’s connect <span aria-hidden="true">↗</span></a></section></>;
+  return <><Hero title={flagship.hero} lead={flagship.lead} label={flagship.label} number="01"/><DestinationGrid/><VisualFeature/><CareerProfile/><Principles/><section className="cta-band home-cta"><div><Eyebrow>A considered point of view</Eyebrow><h2>Design for change.<br/><em>Build for people.</em></h2></div><a className="button button-light" href="mailto:manjubluemoon@gmail.com">Let’s connect <span aria-hidden="true">↗</span></a></section></>;
 }
 
 function Footer() { return <footer className="site-footer"><Link className="footer-brand" to="/"><Mark/><span>MG</span></Link><p>Architecture for connected work<br/>and curious minds.</p><div className="footer-links"><a href="mailto:manjubluemoon@gmail.com">Email <span aria-hidden="true">↗</span></a><NavLink to="/research">Research <span aria-hidden="true">↗</span></NavLink></div><small>© {new Date().getFullYear()} Manjunatha Gowda</small></footer>; }

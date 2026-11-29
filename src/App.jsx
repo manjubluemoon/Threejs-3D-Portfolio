@@ -55,21 +55,20 @@ function DestinationGrid() {
 }
 
 function CareerProfile() {
-  const milestones = [
-    { years: "2003 — 2007", role: "Infrastructure & network support", detail: "Infrastructure, network and end-user computing support; early Active Directory and messaging responsibilities." },
-    { years: "2007 — 2010", role: "Messaging & collaboration specialist", detail: "Exchange, Skype for Business, high availability, disaster recovery and multi-site operations." },
-    { years: "2010 — 2011", role: "Cloud / messaging consultant", detail: "Office 365 and Azure migrations, including hybrid messaging architecture." },
-    { years: "2011 — present", role: "Senior Manager, Azure & Microsoft 365", detail: "Cloud architecture, collaboration platforms, identity, security, governance and technical leadership." },
+  const capabilityAreas = [
+    { role: "Enterprise-scale technology", detail: "Architecture and operation of cloud and collaboration services in a large enterprise environment." },
+    { role: "Secure modern workplace", detail: "Microsoft 365, identity, endpoint management, information protection and security governance." },
+    { role: "Hybrid cloud engineering", detail: "Azure, hybrid infrastructure, cloud security, Terraform infrastructure as code and Kubernetes platforms." },
   ];
   return <>
     <section className="career-section section" aria-labelledby="career-title">
       <div className="career-intro"><Eyebrow>Career snapshot</Eyebrow><h2 id="career-title">Experience built<br/>across <em>the stack.</em></h2><p>Selected career details from the resumes prepared over the past year, gathered into one place.</p>
-        <div className="career-stats"><div><strong>20+</strong><span>years in enterprise IT</span></div><div><strong>15+</strong><span>years with Microsoft cloud</span></div><div><strong>~15K</strong><span>users in environment supported</span></div></div>
+        <div className="career-stats"><div><strong>20+</strong><span>years in IT leadership</span></div><div><strong>15K</strong><span>user enterprise environment</span></div><div><strong>5</strong><span>connected portfolio perspectives</span></div></div>
         <p className="career-note">Scale and tenure are drawn from your resume. The examples elsewhere on this site remain illustrative unless explicitly identified as experience.</p>
       </div>
-      <div className="career-timeline">{milestones.map((m) => <article className="career-entry" key={m.years}><span className="career-years">{m.years}</span><div><h3>{m.role}</h3><p>{m.detail}</p></div></article>)}</div>
+      <div className="career-timeline">{capabilityAreas.map((m, i) => <article className="career-entry" key={m.role}><span className="career-years">0{i + 1} / CAPABILITY</span><div><h3>{m.role}</h3><p>{m.detail}</p></div></article>)}</div>
     </section>
-    <section className="credentials-band section" aria-label="Education and credentials"><div><Eyebrow>Education & credentials</Eyebrow><p><strong>CCSP</strong> · ISC2 <span> / </span> <strong>MCSE</strong> · Cloud Platform & Infrastructure <span> / </span> <strong>MCSA</strong> <span> / </span> OCI Foundations Associate</p></div><p><strong>PhD, Neuromorphic Computing</strong> · in progress, Shiv Nadar University Chennai <span> / </span> M.Phil. Cloud Computing · Periyar University <span> / </span> MCA · Annamalai University</p></section>
+    <section className="credentials-band section" aria-label="Education and credentials"><div><Eyebrow>Education & credentials</Eyebrow><p><strong>CCSP</strong> · ISC2</p></div><p><strong>PhD research</strong> · Shiv Nadar University Chennai, in progress <span> / </span> M.Phil. Cloud Computing <span> / </span> MCA</p></section>
   </>;
 }
 

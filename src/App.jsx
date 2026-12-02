@@ -17,6 +17,7 @@ function Header() {
     <nav className={open ? "main-nav is-open" : "main-nav"} aria-label="Portfolio destinations">
       <NavLink end to="/">Overview</NavLink>
       {destinations.map((item) => <NavLink key={item.slug} to={`/${item.slug}`}>{item.nav}</NavLink>)}
+      <NavLink to="/education">Education</NavLink>
       <a className="nav-contact" href="mailto:manjubluemoon@gmail.com">Let’s connect <span aria-hidden="true">↗</span></a>
     </nav>
   </div></header>;
@@ -105,7 +106,7 @@ function CareerProfile() {
       </div>
       <div className="career-timeline">{capabilityAreas.map((m, i) => <article className="career-entry" key={m.role}><span className="career-years">0{i + 1} / CAPABILITY</span><div><h3>{m.role}</h3><p>{m.detail}</p></div></article>)}</div>
     </section>
-    <section className="credentials-band section" aria-label="Education and credentials"><div><Eyebrow>Education & credentials</Eyebrow><p><strong>CCSP</strong> · ISC2</p></div><p><strong>PhD research</strong> · Shiv Nadar University Chennai, in progress <span> / </span> M.Phil. Cloud Computing <span> / </span> MCA</p></section>
+    <section className="credentials-band section" aria-label="Education and credentials"><div><Eyebrow>Education & credentials</Eyebrow><p><strong>CCSP</strong> · ISC2</p></div><p><strong>PhD research</strong> · Shiv Nadar University Chennai, in progress <span> / </span> M.Phil. Computer Science <span> / </span> MCA <span> / </span> <Link className="education-inline-link" to="/education">View verified education record ↗</Link></p></section>
   </>;
 }
 
@@ -166,10 +167,29 @@ function HomePage() {
   </>;
 }
 
+function EducationPage() {
+ useEffect(()=>{document.title="Education Fingertip Board — Manjunatha Gowda";const d=document.querySelector('meta[name="description"]');if(d)d.setAttribute("content","Verified academic qualifications and clearly marked pending academic fields for Manjunatha Gowda.");},[]);
+ const records=[
+ {level:"SSLC / 10th",qualification:"Secondary School Leaving Certificate",institution:"Institution name pending verification",authority:"Karnataka Secondary Education Examination Board",year:"April 1997",score:"529 / 625 · 84.64%",classification:"First Class",status:"Verified",detail:"Institution name is not yet confirmed."},
+ {level:"PUC / 12th",qualification:"Pre-University Course",institution:"SJR Composite PU College, Balehonnur",authority:"Department of Pre-University Education, Government of Karnataka",year:"April 2000",score:"479 / 600 · 79.83%",classification:"First Class",status:"Verified"},
+ {level:"Diploma",qualification:"Diploma in Electronics & Communication",institution:"Karnataka Polytechnic (Government), Mangalore",authority:"Board of Technical Examinations, Government of Karnataka",year:"April 2003",score:"Distinction",classification:"Distinction",status:"Verified"},
+ {level:"UG",qualification:"Bachelor of Computer Applications (BCA)",institution:"Annamalai University",authority:"Lateral Entry",year:"May 2013",score:"First Class",classification:"First Class",status:"Partial",detail:"Complete aggregate / CGPA pending full marks cards."},
+ {level:"PG",qualification:"Master of Computer Applications (MCA)",institution:"Annamalai University",authority:"Lateral Entry",year:"May 2016",score:"First Class",classification:"First Class",status:"Partial",detail:"Degree classification verified; overall percentage pending complete applicable semester set / consolidated statement."},
+ {level:"M.Phil.",qualification:"Master of Philosophy — Computer Science",institution:"Periyar University, Salem",authority:"M.G.R. Arts & Science College, Hosur · Centre 111",year:"January 2019",score:"CGPA 8.342",classification:"First Class with D+ Grade",status:"Verified",detail:"Dissertation: Analysis of Cryptographic Technique for Securing Distributed Data Storage in Cloud Computing."}
+ ];
+ const summary=[["SSLC","Karnataka Secondary Education Examination Board","SSLC","1997","84.64%","Verified"],["PUC","SJR Composite PU College / Karnataka PUE","PUC","2000","79.83%","Verified"],["Diploma","Karnataka Polytechnic, Mangalore","Electronics & Communication","2003","Distinction","Verified"],["UG","Annamalai University","BCA · Lateral Entry","2013","First Class","Partial · aggregate pending"],["PG","Annamalai University","MCA · Lateral Entry","2016","First Class","Degree verified · percentage pending"],["M.Phil.","Periyar University","M.Phil. Computer Science","2019","CGPA 8.342","Verified"]];
+ return <main className="education-page">
+ <section className="education-hero"><div className="education-hero-copy"><Eyebrow>Academic record · verified facts</Eyebrow><h1>Education<br/><em>Fingertip Board.</em></h1><p>One clear, shareable reference for academic qualifications. Verified facts are separated from fields still awaiting complete documentation.</p><div className="education-hero-actions"><button className="button button-dark" type="button" onClick={()=>window.print()}>Print / Save PDF <span aria-hidden="true">↗</span></button><span className="education-record-note">Public portfolio view · personal register numbers withheld</span></div></div><div className="education-hero-side"><span className="education-big-number">06</span><span>ACADEMIC<br/>QUALIFICATIONS</span><div className="education-side-line"/></div></section>
+ <section className="section education-records-section"><div className="section-heading"><div><Eyebrow>Detailed academic record</Eyebrow><h2>Facts, with<br/><em>status visible.</em></h2></div><p>Each entry shows the qualification, awarding institution or authority, passing date and result as supplied from academic documents.</p></div><div className="education-record-grid">{records.map(r=><article className="education-record-card" key={r.level}><div className="education-record-top"><span>{r.level}</span><span className={r.status==="Verified"?"education-status status-verified":"education-status status-partial"}>{r.status==="Verified"?"Verified":"Partial · fields pending"}</span></div><h3>{r.qualification}</h3><p className="education-institution">{r.institution}</p><p className="education-authority">{r.authority}</p><div className="education-result"><span>Passing</span><strong>{r.year}</strong><span>Result</span><strong>{r.score}</strong></div><div className="education-classification"><span>Classification</span><strong>{r.classification}</strong></div>{r.detail&&<p className="education-detail">{r.detail}</p>}</article>)}</div></section>
+ <section className="section education-summary-section"><div className="section-heading"><div><Eyebrow>Quick reference</Eyebrow><h2>Share the<br/><em>summary.</em></h2></div><p>A compact table suitable for a recruiter, academic profile, or education verification conversation.</p></div><div className="education-table-wrap"><table className="education-table"><thead><tr><th>Level</th><th>Institution / University</th><th>Qualification</th><th>Year</th><th>Score</th><th>Status</th></tr></thead><tbody>{summary.map(row=><tr key={row[0]}>{row.map((cell,i)=><td key={i}>{cell}</td>)}</tr>)}</tbody></table></div></section>
+ <section className="section education-verification-section"><div className="education-verification-card"><div><Eyebrow>Verification rule</Eyebrow><h2>Never turn a<br/><em>pending field</em> into a fact.</h2></div><ul><li>“Verified” means the fact is supported by the certificate or marks statement provided.</li><li>“Partial” means the qualification or classification is recorded, but an aggregate or supporting semester set is still incomplete.</li><li>SSLC institution name, BCA complete aggregate / CGPA, and MCA overall percentage remain pending verification.</li><li>Register numbers are intentionally excluded from this public page. Keep original identifiers with the private certificate archive.</li></ul></div></section>
+ <section className="education-page-cta"><div><Eyebrow>Keep your academic record current</Eyebrow><h2>Clear facts.<br/><em>Easy to share.</em></h2></div><Link className="button button-light" to="/">Back to portfolio <span aria-hidden="true">↗</span></Link></section></main>;
+}
+
 function Footer() { return <footer className="site-footer"><Link className="footer-brand" to="/"><Mark/><span>MG</span></Link><p>Architecture for connected work<br/>and curious minds.</p><div className="footer-links"><a href="mailto:manjubluemoon@gmail.com">Email <span aria-hidden="true">↗</span></a><NavLink to="/research">Research <span aria-hidden="true">↗</span></NavLink></div><small>© {new Date().getFullYear()} Manjunatha Gowda</small></footer>; }
 
 function NotFound() { return <main className="not-found"><Eyebrow>Page not found</Eyebrow><h1>Let’s find<br/><em>the right path.</em></h1><Link className="button button-dark" to="/">Back to overview <span aria-hidden="true">→</span></Link></main>; }
 
-function AppShell() { return <><Header/><main><Routes><Route path="/" element={<HomePage/>}/>{destinations.map((item)=><Route key={item.slug} path={`/${item.slug}`} element={<DestinationPage item={item}/>}/>) }<Route path="*" element={<NotFound/>}/></Routes></main><Footer/></>; }
+function AppShell() { return <><Header/><main><Routes><Route path="/" element={<HomePage/>}/><Route path="/education" element={<EducationPage/>}/>{destinations.map((item)=><Route key={item.slug} path={`/${item.slug}`} element={<DestinationPage item={item}/>}/>) }<Route path="*" element={<NotFound/>}/></Routes></main><Footer/></>; }
 
 export default function App() { return <BrowserRouter><AppShell/></BrowserRouter>; }
